@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>RD: Fornecedores</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box;font-family:Arial, Helvetica, sans-serif}
+body{margin:0;background:#000;color:#fff}
+
+/* APARECER UM POR UM (SCROLL REVEAL) */
+.reveal{
+  opacity:0;
+  transform:translateY(25px);
+  transition: all 0.6s ease;
+}
+.reveal.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* LOGIN */
+#loginBox{
+  position:fixed;inset:0;background:#000;
+  display:flex;align-items:center;justify-content:center;
+  z-index:9999;
+}
+.login-card{
+  border:2px solid red;
+  padding:30px;
+  border-radius:20px;
+  width:90%;
+  max-width:400px;
+  text-align:center;
+  background:#111;
+}
+.login-card input, .login-card button{
+  width:100%;padding:12px;margin:10px 0;
+  border-radius:10px;border:none;font-size:16px;
+  background:#222;color:#fff;
+}
+.login-card button{
+  background:red;color:white;font-weight:bold;cursor:pointer;border-radius:10px;
+}
+.login-card button:hover{transform:scale(1.03);box-shadow:0 0 12px red}
+
+/* TOPO */
+header{
+  background:#111;padding:15px;
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid red;position:sticky;top:0;z-index:1000;
+}
+header h3{margin:0}
+header span{color:red;font-weight:bold}
+
+/* BOTÕES NO INÍCIO (logo após header) */
+.top-actions{
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  padding:18px 10px;
+  background:#000;
+  border-bottom:1px solid #111;
+}
+.top-actions a{
+  background:red;color:#fff;padding:12px 18px;border-radius:14px;text-decoration:none;font-weight:bold;
+  transition:all .25s;
+}
+.top-actions a:hover{transform:scale(1.03);box-shadow:0 0 12px red}
+
+/* CONTAINER */
+.container{padding:20px;max-width:1200px;margin:auto}
+
+/* SEÇÕES / CARDS */
+section, .card, .comment-card, .faq-item{
+  background:#111;
+  padding:20px;
+  border-radius:15px;
+  margin:20px 0;
+  border:1px solid #222;
+  transition:.3s;
+  position:relative;
+}
+section:hover,.card:hover,.comment-card:hover,.faq-item:hover{
+  box-shadow:0 0 15px red;
+  transform:translateY(-4px);
+}
+
+/* TITULO STICKY (passa por cima dos cards) */
+h2{
+  border-left:5px solid red;
+  padding-left:10px;
+  margin:0 0 12px 0;
+  position:sticky;
+  top:70px;
+  background:#000;
+  z-index:900;
+}
+
+/* BOTÕES */
+button, .btn{
+  background:red;color:#fff;font-weight:bold;cursor:pointer;
+  border:none;padding:10px 14px;border-radius:10px;
+}
+button:hover, .btn:hover{transform:scale(1.03);box-shadow:0 0 10px red}
+
+/* MODAL */
+.modal{
+  position:fixed;inset:0;background:rgba(0,0,0,.8);
+  display:none;align-items:center;justify-content:center;z-index:10000;
+}
+.modal .modal-content{
+  background:#111;padding:28px;border-radius:18px;width:90%;max-width:420px;border:1px solid red;text-align:center;
+}
+.modal a{display:block;margin:10px 0;padding:12px;border-radius:10px;background:red;color:#fff;text-decoration:none}
+
+/* FAQ */
+.faq-title{cursor:pointer;font-weight:bold;font-size:18px}
+.faq-content{display:none;margin-top:12px;line-height:1.6;color:#ddd;font-size:15px}
+
+/* COMENTÁRIOS */
+.comment-box input, .comment-box textarea, .comment-box select{
+  width:100%;padding:10px;margin:6px 0;border-radius:10px;border:none;background:#222;color:#fff;
+}
+.comment-card .stars{color:gold}
+
+/* pequenos ajustes responsivos */
+@media (max-width:600px){
+  .top-actions{flex-direction:column;gap:10px;padding:12px}
+  h2{top:60px}
+  .login-card{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginBox" class="reveal">
+  <div class="login-card">
+    <h2>Login obrigatório</h2>
+    <input id="email" placeholder="Seu e-mail">
+    <input id="senha" type="password" placeholder="Sua senha">
+    <button onclick="login()">Entrar</button>
+  </div>
+</div>
+
+<!-- TOPO -->
+<header class="reveal">
+  <h3>RD: Fornecedores</h3>
+  <div>Usuário: <span id="userEmail"></span></div>
+</header>
+
+<!-- BOTÕES INÍCIO -->
+<div class="top-actions reveal">
+  <a href="https://discord.gg/eaVsnK9cF" target="_blank">Ir para o Discord</a>
+  <a href="https://whatsapp.com/channel/0029Vb6d4eUAInPqbi2Rs33y" target="_blank">Ir para o WhatsApp</a>
+</div>
+
+<div class="container">
+
+<!-- NITROS -->
+<section class="reveal">
+  <h2>Nitros 🚀</h2>
+  <p>Nitro Mensal — R$4,00</p>
+  <p>Nitro Trimestral — R$7,00</p>
+  <p>Nitro Anual — R$12,00</p>
+  <button onclick="abrirModal()">Adquirir</button>
+</section>
+
+<!-- IMPULSOS -->
+<section class="reveal">
+  <h2>Impulsos ⚡</h2>
+  <p>2 Impulsos — R$1,00</p>
+  <p>4 Impulsos — R$2,50</p>
+  <p>6 Impulsos — R$4,00</p>
+  <p>14 Impulsos — R$14,00</p>
+  <button onclick="abrirModal()">Adquirir</button>
+</section>
+
+<!-- MÉTODOS -->
+<section class="reveal">
+  <h2>Métodos e Sistemas</h2>
+  <p>Métodos Discord — R$1,00</p>
+  <p>Bots (vendas, ticket, etc) — R$2,50</p>
+  <p>Servidor Pronto — R$3,00</p>
+  <button onclick="abrirModal()">Adquirir</button>
+</section>
+
+<!-- COMENTÁRIOS FALSOS -->
+<h2 class="reveal">Quem compra aprova ⭐</h2>
+
+<div class="comment-card reveal">
+  <div class="stars">⭐⭐⭐⭐⭐</div>
+  <p>Gostei muito do app, entrega rápida e segurança máxima.</p>
+  <strong>Daniel Gontijo</strong>
+</div>
+
+<div class="comment-card reveal">
+  <div class="stars">⭐⭐⭐⭐⭐</div>
+  <p>Atendimento rápido e confiável demais.</p>
+  <strong>Marcos Silva</strong>
+</div>
+
+<!-- FAQ -->
+<h2 class="reveal">FAQ</h2>
+
+<div class="faq-item reveal">
+  <div class="faq-title" onclick="toggleFaq(this)">Como eu compro?</div>
+  <div class="faq-content">
+    Para comprar é simples: escolha o produto que deseja nesta página e clique em "Adquirir". Abrirá um modal com duas opções:
+    entrar em contato pelo Discord ou pelo WhatsApp. Ao selecionar um dos canais, você será orientado pelo nosso atendimento sobre
+    pagamento e envio. Geralmente pedimos a confirmação do pagamento (comprovante) e imediatamente liberamos a entrega.
+    Se tiver dúvidas durante o processo, nosso suporte no Discord/WhatsApp ajuda passo a passo.
+  </div>
+</div>
+
+<div class="faq-item reveal">
+  <div class="faq-title" onclick="toggleFaq(this)">Onde eu compro?</div>
+  <div class="faq-content">
+    As compras são feitas exclusivamente através dos nossos canais oficiais: o link do Discord e o canal do WhatsApp que estão
+    no topo do site e também no modal de "Adquirir". Não realizamos vendas por canais não oficiais — sempre confirme que
+    está no nosso Discord/WhatsApp oficial antes de pagar.
+  </div>
+</div>
+
+<div class="faq-item reveal">
+  <div class="faq-title" onclick="toggleFaq(this)">Como eu posso adquirir?</div>
+  <div class="faq-content">
+    Você pode adquirir escolhendo o produto (por exemplo: Nitro Mensal) e clicando em "Adquirir". Em seguida selecione Discord ou WhatsApp,
+    converse com o atendente, confirme a forma de pagamento e envie o comprovante. Nós liberamos o produto assim que a confirmação chega.
+    Em média o processo é automático e rápido — o suporte pode ajudar se houver qualquer imprevisto.
+  </div>
+</div>
+
+<div class="faq-item reveal">
+  <div class="faq-title" onclick="toggleFaq(this)">Como eu faço pra entrar no discord de vocês?</div>
+  <div class="faq-content">
+    Para entrar no nosso Discord basta clicar no botão "Ir para o Discord" no topo do site ou no link dentro do modal de compra.
+    O convite abrirá o aplicativo/versão web do Discord. Caso tenha problemas, copie o link e cole no seu navegador ou no cliente do Discord.
+    Ao entrar, siga as instruções do canal de atendimento para falar com suporte.
+  </div>
+</div>
+
+<div class="faq-item reveal">
+  <div class="faq-title" onclick="toggleFaq(this)">É seguro comprar?</div>
+  <div class="faq-content">
+    Sim — trabalhamos com métodos testados e com procedimentos para garantir a segurança das entregas. Não compartilhamos informações
+    sensíveis com terceiros e usamos comunicações diretas (Discord/WhatsApp) para confirmar pagamentos e finalizar pedidos.
+    Recomendamos sempre verificar que está nos canais oficiais e enviar comprovantes apenas pelos canais indicados.
+  </div>
+</div>
+
+<div class="faq-item reveal">
+  <div class="faq-title" onclick="toggleFaq(this)">Demora pra chegar?</div>
+  <div class="faq-content">
+    A entrega normalmente é rápida: varia de **5 segundos até cerca de 3 minutos**, dependendo do serviço e do método. Alguns produtos
+    são liberados automaticamente assim que o pagamento é confirmado; outros podem necessitar de uma verificação manual rápida.
+    Caso haja qualquer atraso, nosso suporte está disponível para acompanhar seu pedido até a entrega.
+  </div>
+</div>
+
+<!-- COMENTÁRIO REAL -->
+<h2 class="reveal">Deixe um comentário</h2>
+<div class="card comment-box reveal">
+  <input id="nomeComentario" placeholder="Seu nome">
+  <textarea id="textoComentario" placeholder="Seu comentário"></textarea>
+  <select id="estrelaComentario">
+    <option>⭐</option>
+    <option>⭐⭐</option>
+    <option>⭐⭐⭐</option>
+    <option>⭐⭐⭐⭐</option>
+    <option selected>⭐⭐⭐⭐⭐</option>
+  </select>
+  <button onclick="enviarComentario()">Enviar comentário</button>
+</div>
+
+<div id="comentariosReais"></div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h3>Escolha onde comprar</h3>
+    <a href="https://discord.gg/eaVsnK9cF" target="_blank">Discord</a>
+    <a href="https://whatsapp.com/channel/0029Vb6d4eUAInPqbi2Rs33y" target="_blank">WhatsApp</a>
+    <div><button onclick="fecharModal()">Fechar</button></div>
+  </div>
+</div>
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<script>
+// === SCROLL REVEAL (aparece 1 por 1 conforme rola) ===
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      // delay por posição dentro da lista visível para efeito em cascade
+      const index = Array.from(reveals).indexOf(entry.target);
+      setTimeout(()=> entry.target.classList.add('show'), index * 80);
+    }
+  });
+},{threshold:0.15});
+reveals.forEach(r=>io.observe(r));
+
+
+// === FIREBASE CONFIG (sua config) ===
+const firebaseConfig = {
+  apiKey: "AIzaSyD2Byv9Q7HAd1_KR6Nf1LJPKPKZlJbGu2E",
+  authDomain: "rdapikey-50f8e.firebaseapp.com",
+  databaseURL: "https://rdapikey-50f8e-default-rtdb.firebaseio.com",
+  projectId: "rdapikey-50f8e",
+  storageBucket: "rdapikey-50f8e.appspot.com",
+  messagingSenderId: "352863146928",
+  appId: "1:352863146928:web:6029c33dea0ac4241bfc75"
+};
+firebase.initializeApp(firebaseConfig);
+const database = firebase.database();
+
+/* LOGIN */
+function login(){
+  const emailEl = document.getElementById("email");
+  const senhaEl = document.getElementById("senha");
+  const email = emailEl ? emailEl.value.trim() : "";
+  const senha = senhaEl ? senhaEl.value.trim() : "";
+
+  if(!email || !email.includes("@") || !email.includes(".")){
+    alert("Digite um e-mail válido (ex: nome@gmail.com)");
+    return;
+  }
+  if(!senha){ alert("Digite a senha"); return; }
+
+  localStorage.setItem("userEmail", email);
+  document.getElementById("loginBox").style.display="none";
+  document.getElementById("userEmail").innerText = email;
+}
+
+/* manter logado */
+if(localStorage.getItem("userEmail")){
+  const email = localStorage.getItem("userEmail");
+  document.getElementById("loginBox").style.display="none";
+  document.getElementById("userEmail").innerText = email;
+}
+
+/* MODAL */
+function abrirModal(){ document.getElementById("modal").style.display = "flex"; }
+function fecharModal(){ document.getElementById("modal").style.display = "none"; }
+
+/* FAQ toggle */
+function toggleFaq(el){
+  const content = el.nextElementSibling;
+  content.style.display = content.style.display === "block" ? "none" : "block";
+}
+
+/* COMENTÁRIOS: salvar com expiração (3 dias) */
+function enviarComentario(){
+  const nome = document.getElementById("nomeComentario").value.trim();
+  const texto = document.getElementById("textoComentario").value.trim();
+  const estrela = document.getElementById("estrelaComentario").value;
+
+  if(!nome || !texto){ alert("Preencha tudo"); return; }
+
+  const id = database.ref("comentarios").push().key;
+  database.ref("comentarios/"+id).set({
+    nome, texto, estrela,
+    data: Date.now(),
+    expira: Date.now() + 3*24*60*60*1000 // 3 dias
+  });
+  document.getElementById("nomeComentario").value = "";
+  document.getElementById("textoComentario").value = "";
+}
+
+/* Ouvir comentários em tempo real e remover expirados */
+database.ref("comentarios").on("value", snap=>{
+  const out = document.getElementById("comentariosReais");
+  out.innerHTML = "";
+  const data = snap.val();
+  const agora = Date.now();
+  if(!data) return;
+  Object.keys(data).sort((a,b)=> data[b].data - data[a].data).forEach(id=>{
+    const c = data[id];
+    if(c.expira && c.expira < agora){
+      // remove expirados
+      database.ref("comentarios/"+id).remove();
+      return;
+    }
+    const div = document.createElement("div");
+    div.className = "comment-card reveal";
+    div.innerHTML = `<div class="stars">${c.estrela}</div><p>${c.texto}</p><strong>${c.nome}</strong>`;
+    out.appendChild(div);
+    // observe para reveal animation (novo elemento)
+    io.observe(div);
+  });
+});
+</script>
+
+</body>
+</html>
